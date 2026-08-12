@@ -1,0 +1,22 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+buildCommand = ""
+
+[build.args]
+NEXT_PUBLIC_LICENSE_CONSENT = "agree"
+CALCOM_TELEMETRY_DISABLED = "1"
+
+[deploy]
+startCommand = ""
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5
+
+[[deploy.ports]]
+port = 3000
+protocol = "http"
+
+[build.settings]
+buildTimeout = 1200
